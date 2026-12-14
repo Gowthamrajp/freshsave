@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>FreshSave — Snap food, get recipes</title>
+<meta name="description" content="Take a photo of your food and get real recipes that use what you have, so nothing goes to waste." />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#006b2c" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="FreshSave" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#006b2c",
+          "primary-container": "#00873a",
+          "primary-fixed": "#7ffc97",
+          "primary-fixed-dim": "#62df7d",
+          "on-primary": "#ffffff",
+          secondary: "#a73a00",
+          "secondary-container": "#fd651e",
+          "secondary-fixed": "#ffdbce",
+          "on-secondary-fixed-variant": "#7f2b00",
+          tertiary: "#00685f",
+          "tertiary-container": "#008378",
+          "on-tertiary": "#ffffff",
+          error: "#ba1a1a",
+          background: "#e8fff0",
+          surface: "#e8fff0",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#ddfbe9",
+          "surface-container": "#d7f5e3",
+          "surface-container-high": "#d1efde",
+          "surface-variant": "#cce9d8",
+          "on-surface": "#062016",
+          "on-surface-variant": "#3e4a3d",
+          outline: "#6e7b6c",
+          "outline-variant": "#bdcaba",
+          "inverse-surface": "#1c352a",
+        },
+        fontFamily: { sans: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui", "sans-serif"] },
+        borderRadius: { xl: "0.75rem", "2xl": "1rem", "3xl": "1.5rem" },
+      },
+    },
+  };
+</script>
+<style>
+  .ms { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+  .ms.fill { font-variation-settings: "FILL" 1; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .card-shadow { box-shadow: 0 2px 8px rgba(15,41,30,.05); }
+  .float-shadow { box-shadow: 0 8px 24px rgba(15,41,30,.1), 0 2px 6px rgba(22,163,74,.08); }
+  html, body { height: 100%; }
+  body { overscroll-behavior-y: contain; }
+  @keyframes scan-laser { 0% { top: 10%; } 50% { top: 72%; } 100% { top: 10%; } }
+  .laser-line { animation: scan-laser 3s ease-in-out infinite; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fade-up .35s ease both; }
+  [hidden] { display: none !important; }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+
+<body class="bg-background text-on-surface font-sans antialiased selection:bg-primary-fixed">
+<div class="relative mx-auto flex min-h-full w-full max-w-md flex-col bg-background">
+
+  <!-- ============ TOP APP BAR ============ -->
+  <header class="sticky top-0 z-40 flex h-14 items-center justify-between bg-surface-container-lowest px-4 card-shadow">
+    <button id="brand-btn" class="flex items-center gap-2 active:scale-95 transition-transform">
+      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-surface-container text-primary">
+        <span class="ms fill text-[20px]">eco</span>
+      </span>
+      <span class="text-lg font-extrabold tracking-tight text-primary">FreshSave</span>
+    </button>
+    <div class="flex items-center gap-1">
+      <div class="flex items-center gap-1 rounded-full bg-surface-container-low px-2.5 py-1">
+        <span class="ms fill text-[16px] text-primary">savings</span>
+        <span id="savings-pill" class="text-xs font-bold text-primary">$0</span>
+      </div>
+      <button id="settings-btn" aria-label="Settings" class="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition">
+        <span class="ms text-[22px]">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ROUTER OUTLET ============ -->
+  <main id="outlet" class="flex-1 pb-24"></main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="fixed bottom-0 left-1/2 z-40 flex w-full max-w-md -translate-x-1/2 items-center justify-around border-t border-outline-variant/30 bg-surface-container-lowest px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] card-shadow">
+    <button data-nav="home"    class="nav-btn flex flex-col items-center rounded-xl px-3 py-1.5 text-on-surface-variant transition active:scale-95"><span class="ms text-[22px]">home</span><span class="mt-0.5 text-[11px] font-semibold">Home</span></button>
+    <button data-nav="scan"    class="nav-btn flex flex-col items-center rounded-xl px-3 py-1.5 text-on-surface-variant transition active:scale-95"><span class="ms text-[22px]">photo_camera</span><span class="mt-0.5 text-[11px] font-semibold">Scan</span></button>
+    <button data-nav="recipes" class="nav-btn flex flex-col items-center rounded-xl px-3 py-1.5 text-on-surface-variant transition active:scale-95"><span class="ms text-[22px]">menu_book</span><span class="mt-0.5 text-[11px] font-semibold">Recipes</span></button>
+    <button data-nav="pantry"  class="nav-btn flex flex-col items-center rounded-xl px-3 py-1.5 text-on-surface-variant transition active:scale-95"><span class="ms text-[22px]">inventory_2</span><span class="mt-0.5 text-[11px] font-semibold">Pantry</span></button>
+  </nav>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-inverse-surface px-4 py-2 text-sm font-semibold text-white opacity-0 transition-opacity duration-300"></div>
+</div>
+
+<!-- Hidden capture plumbing -->
+<canvas id="work-canvas" class="hidden"></canvas>
+<input id="file-input" type="file" accept="image/*" class="hidden" />
+<input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+
+<script src="app.js" defer></script>
+</body>
+</html>

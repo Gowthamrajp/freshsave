@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#006b2c"/>
+  <!-- leaf -->
+  <path d="M352 150c-150 10-212 74-212 158 0 20 5 38 14 54l-30 56 34 18 28-52c14 6 30 10 48 10 84 0 150-62 150-212 0-30-14-54-32-80z" fill="#7ffc97"/>
+  <path d="M300 206c-44 24-80 62-104 112" fill="none" stroke="#006b2c" stroke-width="14" stroke-linecap="round"/>
+  <!-- camera aperture -->
+  <circle cx="256" cy="298" r="56" fill="none" stroke="#ffffff" stroke-width="18"/>
+  <circle cx="256" cy="298" r="22" fill="#ffffff"/>
+</svg>
